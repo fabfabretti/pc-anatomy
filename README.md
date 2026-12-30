@@ -5,6 +5,7 @@ Rispetto al repo originale:
 - **Switch lingua IT / EN** in alto (header della landing e pagina `/explore`): cliccando `IT` l'interfaccia passa all'italiano e la scelta viene salvata in `localStorage`. Il dizionario (`src/i18n/translations.json`, 1324 voci) è generato da `traduzioni_aggiornato.csv` e applicato da `src/i18n/index.tsx` a testi e attributi di tutte le pagine, comprese quelle server-rendered.
 - **Evidenziazione più tenue** dei componenti selezionati: `TARGET_INTENSITY` da `1.15` a `0.18` in `src/components/motherboard/HighlightManager.tsx`.
 - **Animazioni 3D legate all'auto-rotazione**: `Scene` riceve `playing={autoRotate}` da `ComponentViewer` e aggiorna il mixer solo quando l'auto-rotazione è attiva.
+- **Deploy statico su GitHub Pages** (`https://fabfabretti.github.io/pc-anatomy/`): `output: "export"`, `basePath: "/pc-anatomy"`, immagini non ottimizzate e workflow `.github/workflows/deploy.yml`. Le API route (`/api/chat`, `/api/waitlist`) sono state rimosse perché non supportate dall'export statico, quindi l'assistente chat non è disponibile su Pages.
 
 ---
 

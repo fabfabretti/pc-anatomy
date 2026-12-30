@@ -5,6 +5,8 @@ import { SEO_CONTENT } from "@/data/seo";
 import { COMPONENTS } from "@/lib/components";
 import { SITE_URL, SITE_REVISED_DATE } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = SITE_URL;
 

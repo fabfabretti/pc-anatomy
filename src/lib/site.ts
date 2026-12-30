@@ -5,7 +5,7 @@
 // in your environment (or .env.local) to override it, e.g.
 // NEXT_PUBLIC_SITE_URL=https://pc-anatomy.brickshow.site
 export const SITE_URL: string = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://pc-anatomy.brickshow.site"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://fabfabretti.github.io/pc-anatomy"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "PC Anatomy";
