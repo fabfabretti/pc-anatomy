@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useGLTF } from "@react-three/drei";
+import { assetUrl } from "@/lib/site";
 import type { GLTF } from "three-stdlib";
 
 type MeshExplodeData = {
@@ -27,7 +28,7 @@ type ModelProps = {
 // can be animated (exploded) during scroll.
 export function KeyboardModel({ scale, position, modelRef, meshesRef }: ModelProps) {
   // Load the GLTF keyboard model once (cached by drei)
-  const { scene } = useGLTF("/models/keyboard_hero.glb") as GLTF;
+  const { scene } = useGLTF(assetUrl("/models/keyboard_hero.glb")) as GLTF;
 
   // Resize and re-center the model so it fits nicely at the given scale
   const normalized = useMemo(() => {
@@ -94,4 +95,4 @@ export function KeyboardModel({ scale, position, modelRef, meshesRef }: ModelPro
 }
 
 // Pre-fetch the model so it's ready immediately on load
-useGLTF.preload("/models/keyboard_hero.glb");
+useGLTF.preload(assetUrl("/models/keyboard_hero.glb"));

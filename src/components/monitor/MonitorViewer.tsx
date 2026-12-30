@@ -11,6 +11,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useInView } from "react-intersection-observer";
 import * as THREE from "three";
 import { ContactShadows, useGLTF, useProgress } from "@react-three/drei";
+import { assetUrl } from "@/lib/site";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Lights } from "@/components/viewer/Lights";
 import { Environment } from "@/components/viewer/Environment";
@@ -58,7 +59,7 @@ function normalizeModel(raw: THREE.Object3D): THREE.Object3D {
 
 // Loads the monitor model, normalizes it, and places a shadow beneath it.
 function MonitorScene({ onReady }: { onReady: (info: ModelInfo) => void }) {
-  const { scene } = useGLTF(MONITOR_MODEL);
+  const { scene } = useGLTF(assetUrl(MONITOR_MODEL));
   const raw = useMemo(() => scene.clone(true), [scene]);
   const model = useMemo(() => normalizeModel(raw), [raw]);
 

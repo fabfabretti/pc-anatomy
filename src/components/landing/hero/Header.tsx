@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n";
+import { assetUrl } from "@/lib/site";
 
 // Nav links used in both the desktop bar and the mobile menu
 const NAV_LINKS = [
@@ -51,7 +52,7 @@ export function Header() {
         {/* Brand logo and name, linking back to the top of the page */}
         <a href="#" className="flex items-center gap-2.5" aria-label="Computer Anatomy home">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-            <Image src="/logo.png" alt="Computer Anatomy logo" width={28} height={28} className="rounded-md" />
+            <Image src={assetUrl("/logo.png")} alt="Computer Anatomy logo" width={28} height={28} className="rounded-md" />
           </span>
           <span className="text-[14px] font-semibold tracking-tight text-white">
             Computer Anatomy

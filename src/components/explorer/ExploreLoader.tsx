@@ -6,6 +6,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { assetUrl } from "@/lib/site";
 
 export function ExploreLoader() {
   // Whether the overlay is still mounted. We hide it after a short delay,
@@ -36,7 +37,7 @@ export function ExploreLoader() {
             className="relative"
           >
             <Image
-              src="/logo.png"
+              src={assetUrl("/logo.png")}
               alt="Computer Anatomy logo"
               width={64}
               height={64}

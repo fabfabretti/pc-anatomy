@@ -8,6 +8,14 @@ export const SITE_URL: string = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://fabfabretti.github.io/pc-anatomy"
 ).replace(/\/+$/, "");
 
+// Subpath used by GitHub Pages project sites; must match basePath in next.config.ts.
+export const BASE_PATH = "/pc-anatomy";
+
+// Prefixes root-relative static assets so they resolve when hosted under BASE_PATH.
+export function assetUrl(path: string): string {
+  return path.startsWith("http") || path.startsWith(BASE_PATH) ? path : `${BASE_PATH}${path}`;
+}
+
 export const SITE_NAME = "PC Anatomy";
 export const SITE_TITLE = "Computer Anatomy in 3D: Explore PC Parts | PC Anatomy";
 export const SITE_DESCRIPTION =

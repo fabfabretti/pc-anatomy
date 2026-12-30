@@ -11,6 +11,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { ArrowLeft } from "lucide-react";
 import { FALLBACK_MODEL, type ComponentInfo } from "@/lib/components";
+import { assetUrl } from "@/lib/site";
 import type { TabId } from "@/lib/store";
 import { TabBar, TabContent } from "@/components/explorer/ComponentTabs";
 import { ComponentIcon } from "@/components/icons";
@@ -91,7 +92,7 @@ export function DetailView({ component }: { component: ComponentInfo }) {
         </Link>
         <div className="flex items-center gap-3">
           <Image
-            src="/logo.png"
+            src={assetUrl("/logo.png")}
             alt="Computer Anatomy logo"
             width={512}
             height={512}

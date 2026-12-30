@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { ContactShadows, useGLTF } from "@react-three/drei";
+import { assetUrl } from "@/lib/site";
 
 export type FrameInfo = {
   // Describes a loaded model so other code can frame the camera around it.
@@ -64,7 +65,7 @@ function recolorFan(root: THREE.Object3D) {
 
 export function Scene({ path, onFrame, playing = true }: { path: string; onFrame: (f: FrameInfo) => void; playing?: boolean }) {
   // Load the GLB file from the given path.
-  const { scene, animations } = useGLTF(path);
+  const { scene, animations } = useGLTF(assetUrl(path));
   // Clone the raw scene so we can safely modify it.
   const raw = useMemo(() => scene.clone(true), [scene]);
   // Check whether this file is a fan model.

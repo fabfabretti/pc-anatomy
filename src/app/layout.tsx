@@ -7,6 +7,7 @@ import "./globals.css";
 import { ChatLauncher } from "@/components/chat/ChatLauncher";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LanguageProvider } from "@/i18n";
+import { assetUrl } from "@/lib/site";
 import {
   GITHUB_URL,
   SITE_DESCRIPTION,
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  manifest: "/site.webmanifest",
+  manifest: assetUrl("/site.webmanifest"),
   verification: {
     google: "uUb5qAwcGgKAqrJoIj2F5XOR95JcojIScal50On1foc",
   },
@@ -99,11 +100,11 @@ export const metadata: Metadata = {
     images: [absoluteUrl("/og-image.png")],
   },
   icons: {
-    icon: [{ url: "/logo.png", sizes: "any", type: "image/png" }],
+    icon: [{ url: assetUrl("/logo.png"), sizes: "any", type: "image/png" }],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: assetUrl("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" },
     ],
-    shortcut: [{ url: "/logo.png", type: "image/png" }],
+    shortcut: [{ url: assetUrl("/logo.png"), type: "image/png" }],
   },
 };
 

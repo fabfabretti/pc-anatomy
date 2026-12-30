@@ -6,6 +6,7 @@
 import Image from "next/image";
 import { Menu } from "lucide-react";
 import { useLang } from "@/i18n";
+import { assetUrl } from "@/lib/site";
 
 export function ExploreHeader({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { lang, setLang, t } = useLang();
@@ -24,7 +25,7 @@ export function ExploreHeader({ onOpenMenu }: { onOpenMenu: () => void }) {
       {/* Logo mark. */}
       <div className="relative shrink-0">
         <Image
-          src="/logo.png"
+          src={assetUrl("/logo.png")}
           alt="Computer Anatomy logo"
           width={128}
           height={128}
