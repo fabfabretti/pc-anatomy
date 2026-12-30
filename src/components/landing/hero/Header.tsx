@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/i18n";
 
 // Nav links used in both the desktop bar and the mobile menu
 const NAV_LINKS = [
@@ -18,6 +19,7 @@ const NAV_LINKS = [
 // Header: the fixed top navigation bar with a logo, section links, and a
 // hamburger menu for small screens.
 export function Header() {
+  const { lang, setLang, t } = useLang();
   // True once the user has scrolled a little, to style the bar
   const [scrolled, setScrolled] = useState(false);
   // True when the mobile menu is expanded
@@ -67,7 +69,7 @@ export function Header() {
                 rel="noreferrer"
                 className="rounded-full px-3.5 py-2 text-[13.5px] text-neutral-400 transition-colors hover:text-accent-bright"
               >
-                {link.label}
+                {t(link.label)}
               </a>
             ) : (
               <a
@@ -75,7 +77,7 @@ export function Header() {
                 href={link.href}
                 className="rounded-full px-3.5 py-2 text-[13.5px] text-neutral-400 transition-colors hover:text-accent-bright"
               >
-                {link.label}
+                {t(link.label)}
               </a>
             )
           )}
@@ -83,11 +85,20 @@ export function Header() {
 
         {/* Desktop "Explore" call-to-action button */}
         <div className="hidden items-center gap-2 md:flex">
+          <button
+            type="button"
+            onClick={() => setLang(lang === "en" ? "it" : "en")}
+            className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-2 text-[12px] font-semibold tracking-wide text-neutral-300 transition-colors hover:border-accent/50 hover:text-white"
+            aria-label={lang === "en" ? "Switch to Italian" : "Passa a inglese"}
+            title={lang === "en" ? "Italiano" : "English"}
+          >
+            {lang === "en" ? "IT" : "EN"}
+          </button>
           <Link
             href="/explore"
             className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4.5 py-2.5 text-[13.5px] font-medium text-white backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-all duration-300 hover:scale-[1.03] hover:border-accent/50 hover:bg-white/10"
           >
-            Explore Project
+            {t("Explore Project")}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
           </Link>
         </div>
@@ -124,15 +135,22 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between rounded-xl px-4 py-3 text-sm text-neutral-400 transition-colors hover:bg-white/5 hover:text-accent-bright"
               >
-                {link.label}
+                {t(link.label)}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => { setLang(lang === "en" ? "it" : "en"); setOpen(false); }}
+              className="mt-1 flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm text-neutral-300 transition-colors hover:bg-white/5 hover:text-white"
+            >
+              {lang === "en" ? "Italiano" : "English"}
+            </button>
             <Link
               href="/explore"
               onClick={() => setOpen(false)}
               className="mt-1 flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm font-medium text-white backdrop-blur-xl"
             >
-              Explore Project
+              {t("Explore Project")}
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </Link>
           </motion.div>

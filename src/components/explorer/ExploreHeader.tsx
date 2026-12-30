@@ -5,8 +5,10 @@
 // the components drawer; on every size it shows the brand and page title.
 import Image from "next/image";
 import { Menu } from "lucide-react";
+import { useLang } from "@/i18n";
 
 export function ExploreHeader({ onOpenMenu }: { onOpenMenu: () => void }) {
+  const { lang, setLang, t } = useLang();
   return (
     <header className="relative z-40 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-surface/80 px-3.5 backdrop-blur-xl">
       {/* Hamburger button opens the components drawer (mobile/tablet only). */}
@@ -37,14 +39,24 @@ export function ExploreHeader({ onOpenMenu }: { onOpenMenu: () => void }) {
           Computer Anatomy
         </span>
         <h1 className="hidden truncate text-[10.5px] leading-tight text-muted-2 sm:block">
-          Explore Components in 3D
+          {t("Explore Components in 3D")}
         </h1>
       </div>
 
-      {/* Compact version badge (hidden on small screens). */}
-      <span className="ml-auto hidden shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-2 sm:inline-flex">
-        v0.1
-      </span>
+      <div className="ml-auto flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setLang(lang === "en" ? "it" : "en")}
+          className="rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-2 transition-colors hover:text-foreground"
+          aria-label={lang === "en" ? "Switch to Italian" : "Passa a inglese"}
+          title={lang === "en" ? "Italiano" : "English"}
+        >
+          {lang === "en" ? "IT" : "EN"}
+        </button>
+        <span className="hidden shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-2 sm:inline-flex">
+          v0.1
+        </span>
+      </div>
     </header>
   );
 }

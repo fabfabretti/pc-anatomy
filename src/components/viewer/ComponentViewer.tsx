@@ -77,7 +77,7 @@ export function ComponentViewer({
           <Lights />
           <Environment />
           {/* Load and show the given component's model. */}
-          <Scene path={component} onFrame={setFrame} />
+          <Scene path={component} onFrame={setFrame} playing={autoRotate} />
           {/* Move the camera to frame the model when it loads or resets. */}
           <CameraController frame={frame} resetSeq={resetSeq} component={component} />
           {/* Mouse orbit + auto-rotate controls around the model. */}

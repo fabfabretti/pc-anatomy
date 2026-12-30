@@ -6,6 +6,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ChatLauncher } from "@/components/chat/ChatLauncher";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LanguageProvider } from "@/i18n";
 import {
   GITHUB_URL,
   SITE_DESCRIPTION,
@@ -114,8 +115,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
-        {children}
-        <ChatLauncher />
+        <LanguageProvider>
+          {children}
+          <ChatLauncher />
+        </LanguageProvider>
         {/* Site-wide structured data: identity, organization, and education app info */}
         <JsonLd
           data={[

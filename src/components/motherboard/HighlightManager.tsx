@@ -12,7 +12,7 @@ import type { MeshRegion } from "@/utils/getMeshCenter";
 
 // The highlight color and how strong the glow gets.
 const HIGHLIGHT_COLOR = new THREE.Color("#4d8dff");
-const TARGET_INTENSITY = 1.15;
+const TARGET_INTENSITY = 0.18;
 // Below this glow value the highlight is considered fully faded out.
 const DECAY_STOP = 0.02;
 

@@ -62,7 +62,7 @@ function recolorFan(root: THREE.Object3D) {
   });
 }
 
-export function Scene({ path, onFrame }: { path: string; onFrame: (f: FrameInfo) => void }) {
+export function Scene({ path, onFrame, playing = true }: { path: string; onFrame: (f: FrameInfo) => void; playing?: boolean }) {
   // Load the GLB file from the given path.
   const { scene, animations } = useGLTF(path);
   // Clone the raw scene so we can safely modify it.
@@ -95,7 +95,7 @@ export function Scene({ path, onFrame }: { path: string; onFrame: (f: FrameInfo)
 
   // Advance the animations by the time passed since the last frame.
   useFrame((_, delta) => {
-    mixerRef.current?.update(delta);
+    if (playing) mixerRef.current?.update(delta);
   });
 
   // Compute a bounding sphere (center + radius) that encloses the whole model.

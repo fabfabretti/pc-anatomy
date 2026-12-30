@@ -18,10 +18,12 @@ import { getComponent, type ComponentInfo } from "@/lib/components";
 import { useExplorer, type TabId } from "@/lib/store";
 import { TabBar, TabContent } from "./ComponentTabs";
 import { ModelCredits } from "@/components/viewer/ModelCredits";
+import { useT } from "@/i18n";
 
 // Panel shown when a hotspot on a model has been clicked. It displays
 // all the educational info about that specific hotspot part.
 function HotspotContent() {
+  const t = useT();
   // Read hotspot state + the reset/close actions from the store.
   const hotspotPart = useExplorer((s) => s.hotspotPart);
   const hotspotIndex = useExplorer((s) => s.hotspotIndex);
@@ -46,10 +48,10 @@ function HotspotContent() {
             </span>
             <div className="flex flex-col gap-1">
               <h2 className="text-[26px] font-semibold leading-none tracking-tight text-foreground">
-                {hotspotPart.title}
+                {t(hotspotPart.title)}
               </h2>
               <p className="text-[13px] text-muted">
-                {hotspotIndex + 1} of {hotspotTotal} · {component.name}
+                {hotspotIndex + 1} {t("of")} {hotspotTotal} · {t(component.name)}
               </p>
             </div>
           </div>
@@ -71,10 +73,10 @@ function HotspotContent() {
         <section className="space-y-1.5">
           <h4 className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-2">
             <Sparkles className="h-3 w-3 text-accent" strokeWidth={1.8} />
-            Overview
+            {t("Overview")}
           </h4>
           <p className="text-[13px] leading-relaxed text-foreground/90">
-            {hotspotPart.description}
+            {t(hotspotPart.description)}
           </p>
         </section>
 
@@ -82,10 +84,10 @@ function HotspotContent() {
         <section className="space-y-1.5 rounded-xl border border-line bg-surface-2/60 p-3.5">
           <h4 className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-accent">
             <MapPin className="h-3 w-3" strokeWidth={1.8} />
-            Primary Function
+            {t("Primary Function")}
           </h4>
           <p className="text-[12.5px] leading-relaxed text-foreground/85">
-            {hotspotPart.function}
+            {t(hotspotPart.function)}
           </p>
         </section>
 
@@ -93,10 +95,10 @@ function HotspotContent() {
         <section className="space-y-1.5">
           <h4 className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-2">
             <Crosshair className="h-3 w-3 text-accent" strokeWidth={1.8} />
-            Why It Is Important
+            {t("Why It Is Important")}
           </h4>
           <p className="text-[12.5px] leading-relaxed text-foreground/85">
-            {hotspotPart.importance}
+            {t(hotspotPart.importance)}
           </p>
         </section>
 
@@ -104,7 +106,7 @@ function HotspotContent() {
         <section className="space-y-2">
           <h4 className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-2">
             <Lightbulb className="h-3 w-3 text-accent" strokeWidth={1.8} />
-            Interesting Facts
+            {t("Interesting Facts")}
           </h4>
           {hotspotPart.facts.map((fact) => (
             <div
@@ -112,7 +114,7 @@ function HotspotContent() {
               className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-2/50 px-3.5 py-2.5"
             >
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              <p className="text-[12.5px] leading-relaxed text-muted">{fact}</p>
+              <p className="text-[12.5px] leading-relaxed text-muted">{t(fact)}</p>
             </div>
           ))}
         </section>
@@ -126,7 +128,7 @@ function HotspotContent() {
           className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-accent text-[12px] font-semibold text-white transition-colors hover:bg-accent-bright"
         >
           <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.8} />
-          Reset Camera
+          {t("Reset Camera")}
         </button>
       </footer>
     </aside>
@@ -135,6 +137,7 @@ function HotspotContent() {
 
 // Main exported panel shown for the selected component (no hotspot).
 export function DetailPanel() {
+  const t = useT();
   // Whether a hotspot is active decides what we render.
   const hotspotActive = useExplorer((s) => s.hotspotActive);
   const selectedId = useExplorer((s) => s.selectedId);
@@ -160,9 +163,9 @@ export function DetailPanel() {
             </span>
             <div className="flex flex-col gap-1">
               <h2 className="text-[26px] font-semibold leading-none tracking-tight text-foreground">
-                {component.name}
+                {t(component.name)}
               </h2>
-              <p className="text-[13px] text-muted">{component.tagline}</p>
+              <p className="text-[13px] text-muted">{t(component.tagline)}</p>
             </div>
           </div>
         </div>
